@@ -92,6 +92,7 @@ Binaries in this repository as of **28.11.2026** are
 | stunnel-5.82 | 5.82 | https://www.stunnel.org/ | | 
 | stunnel_static | 5.77 | https://www.stunnel.org/ | this is a statically linked binary |
 | swapon | 2.42.1 | https://www.kernel.org/pub/linux/utils/util-linux/ | the binaries requires root access<br>or a SELinux rule<br>to allow access to /proc
+| tcpdump | 4.99.7 | https://www.tcpdump.org/ | |
 | tmux-3.7c | 3.7c | https://github.com/tmux/tmux  | see below for additional infos | 
 | top-3.3.17 |  3.3.17 | https://sourceforge.net/projects/procps-ng/files/Production/procps-ng-3.3.17.tar.xz | |
 | toybox_with_debug_infos | 0.8.11-android | | toybox binary compiled with debug infos |
@@ -100,7 +101,6 @@ Binaries in this repository as of **28.11.2026** are
 | unrar_7.23| 7.23 | | | 
 | unzip | 5.52 | https://infozip.sourceforge.net/ | |
 | unzipsfx | 5.52 | https://infozip.sourceforge.net/ | |
-| tcpdump | 4.99.7 | https://www.tcpdump.org/ | | 
 | vim_9.1_static | 9.1 | https://github.com/vim/vim  | this is a statically linked binary|
 | vim_9.2 | 9.2_875 | https://github.com/vim/vim  | |
 | wget2 | 2.3.0 | https://gitlab.com/gnuwget/wget2 | hsts is disabled - use<br> --hsts<br>to enable it<br>check certificates is disabled - use<br> --check-certificate=1 <br>to enable it|
