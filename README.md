@@ -108,7 +108,7 @@ Binaries in this repository as of **28.11.2026** are
 | xxd | 9.1 | https://github.com/vim/vim  | |
 | xz | 5.8.3 | https://github.com/tukaani-project/xz | |
 | zip | 3.0 | https://infozip.sourceforge.net/Zip.html | |
-| zramctl | zramctl from util-linux 2.42.1 (android-1) | https://www.kernel.org/pub/linux/utils/util-linux/ | zramctl with code modifications <br>to work in Android |
+| zramctl | zramctl from util-linux 2.42.1 (android-1) | https://github.com/bnsmb/Tools-for-Android/tree/main/zramctl | zramctl with code modifications <br>to work in Android |
 | zstd-1.6.0 | 1.6.0 | https://github.com/Facebook/zstd | zstd was build with legacy support<br>also included is the binary pzstd|
 
 Older versions of some of the tools are in the sub directory [./archive](https://github.com/bnsmb/binaries-for-Android/tree/main/binaries/archive). 
