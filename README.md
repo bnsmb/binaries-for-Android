@@ -14,7 +14,7 @@ Binaries in this repository as of **28.11.2026** are
 | 7zz_26.06_static  | 26.06 | https://www.7-zip.org | this is a statically linked binary |
 | 7zz_26.06 | 26.06 | https://www.7-zip.org | |
 | aapt2 | | |
-| avc2inect | 1.3.4 | https://github.com/bnsmb/Tools-for-Android | a tool to convert avc:denied<br>messages to commands for<br>magiskpolicy or sepolicy-inect | 
+| avc2inect | 1.3.4 | https://github.com/bnsmb/Tools-for-Android | a tool to convert avc:denied<br>messages to commands for<br>magiskpolicy or sepolicy-inject | 
 | bash | 5.2.37|  https://www.gnu.org/software/bash/ | dynamically linked for the <br>Android OS libraries |
 | bash-static | 5.2.37|  https://www.gnu.org/software/bash/ | this is a statically linked binary |
 | bash-static-stripped  | 5.2.37|  https://www.gnu.org/software/bash/ | This is statically linked and stripped <br>binary |
@@ -35,11 +35,11 @@ Binaries in this repository as of **28.11.2026** are
 | dog | 0.2.0 |  https://github.com/ogham/dog | dog is a replacement for dig or nslookup |
 | dnsmasq | 2.92rc3 | https://thekelleys.org.uk/dnsmasq/doc.html | see http://bnsmb.de/Magisk_Modules.html#Documentation_for_the_Magisk_Module_with_dnsmasq or https://xdaforums.com/t/module-magisk-module-with-dnsmasq-for-the-android-os.4784807/ for the documentation |
 | dmctl_binaries |  |  | dmctl binaries compiled for <br>Android 13, 14, 15, 16 and 17 |
-| dua | 2.38.0 | https://github.com/Byron/dua-cli | dua is a replacment for du |
+| dua | 2.38.0 | https://github.com/Byron/dua-cli | dua is a replacement for du |
 | dust | 1.2.4 | https://github.com/bootandy/dust | dust is a replacement for du | 
 | eza | 0.23.5 | https://github.com/eza-community/eza | eza is a replacement for ls
 | fd | 10.4.2 | https://github.com/sharkdp/fd | fd is a replacement for find |
-| file | 5.48 | https://github.com/file/file | the binary uses a build-in<br> magic db; use the<br> parameter "-m" to overwrite<br> the db |
+| file | 5.48 | https://github.com/file/file | the binary uses a build-in<br> magic db; use the<br> parameter "-m" to use<br> another magic db |
 | find | 4.9.0 | https://www.gnu.org/software/findutils/ | |  
 | funzip | 3.94 | https://infozip.sourceforge.net/ | |
 | fuser | 22.14 | https://github.com/acg/psmisc | | 
@@ -77,7 +77,7 @@ Binaries in this repository as of **28.11.2026** are
 | pgrep-3.3.17 | 3.3.17 | https://sourceforge.net/projects/procps-ng/files/Production/procps-ng-3.3.17.tar.xz | |
 | pigz | 2.8 | https://zlib.net/pigz/ | |
 | pmap-3.3.17 | 3.3.17 | https://sourceforge.net/projects/procps-ng/files/Production/procps-ng-3.3.17.tar.xz | | 
-| procs | 0.14.12 | https://github.com/dalance/procs | procs is a replacment for ps |
+| procs | 0.14.12 | https://github.com/dalance/procs | procs is a replacement for ps |
 | protoc-32.1.0 | 32.1.0 | https://github.com/protocolbuffers/protobuf | | 
 | ps-3.3.17 | 3.3.17 | https://sourceforge.net/projects/procps-ng/files/Production/procps-ng-3.3.17.tar.xz | | 
 | pstree | 22.14 | https://github.com/acg/psmisc | | 
