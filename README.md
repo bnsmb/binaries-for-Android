@@ -18,7 +18,7 @@ Binaries in this repository as of **28.11.2026** are
 | bash | 5.2.37|  https://www.gnu.org/software/bash/ | dynamically linked for the <br>Android OS libraries |
 | bash-static | 5.2.37|  https://www.gnu.org/software/bash/ | this is a statically linked binary |
 | bash-static-stripped  | 5.2.37|  https://www.gnu.org/software/bash/ | This is statically linked and stripped <br>binary |
-| bat | 0.26.1 | https://github.com/sharkdp/bat | bat is a replacement for cat |
+| bat | 0.27.0 | https://github.com/sharkdp/bat | bat is a replacement for cat |
 | bc | 1.08.1 | https://www.gnu.org/software/bc/ | |
 | bmore | 1.5.0 | https://bvi.sourceforge.net/ |  |
 | bmore.static | 1.5.0 | https://bvi.sourceforge.net/ | this is a statically linked binary | 
@@ -35,10 +35,10 @@ Binaries in this repository as of **28.11.2026** are
 | dog | 0.2.0 |  https://github.com/ogham/dog | dog is a replacement for dig or nslookup |
 | dnsmasq | 2.92rc3 | https://thekelleys.org.uk/dnsmasq/doc.html | see http://bnsmb.de/Magisk_Modules.html#Documentation_for_the_Magisk_Module_with_dnsmasq or https://xdaforums.com/t/module-magisk-module-with-dnsmasq-for-the-android-os.4784807/ for the documentation |
 | dmctl_binaries |  |  | dmctl binaries compiled for <br>Android 13, 14, 15, 16 and 17 |
-| dua | 2.38.0 | https://github.com/Byron/dua-cli | dua is a replacement for du |
-| dust | 1.2.4 | https://github.com/bootandy/dust | dust is a replacement for du | 
+| dua | 3.1.1 | https://github.com/Byron/dua-cli | dua is a replacement for du<br>This is a statically linked binary |
+| dust | 1.2.9 | https://github.com/bootandy/dust | dust is a replacement for du | 
 | eza | 0.23.5 | https://github.com/eza-community/eza | eza is a replacement for ls
-| fd | 10.4.2 | https://github.com/sharkdp/fd | fd is a replacement for find |
+| fd | 10.5.0 | https://github.com/sharkdp/fd | fd is a replacement for find |
 | file | 5.48 | https://github.com/file/file | the binary uses a build-in<br> magic db; use the<br> parameter "-m" to use<br> another magic db |
 | find | 4.9.0 | https://www.gnu.org/software/findutils/ | |  
 | funzip | 3.94 | https://infozip.sourceforge.net/ | |
@@ -68,7 +68,7 @@ Binaries in this repository as of **28.11.2026** are
 | patchelf | 0.19.1 | https://github.com/nixos/patchelf | this is a statically linked binary | 
 | ncat  | 7.93 | https://nmap.org/ncat/ | | 
 | ngrep-v1.49.0 | 1.49.0 | https://github.com/jpr5/ngrep| |
-| nmon | 16q | https://nmon.sourceforge.io/pmwiki.php |  |
+| nmon | 16t | https://nmon.sourceforge.io/pmwiki.php |  |
 | openssl-3.5.8 | 3.5.8 |  https://github.com/openssl/openssl | OpenSSL 3.5 is an LTS version |
 | openssl-4.0.0 | 4.0.0 | https://github.com/openssl/openssl | |
 | openvpn-2.7.7 | 2.7.7 | https://openvpn.net/ | | 
@@ -81,19 +81,19 @@ Binaries in this repository as of **28.11.2026** are
 | protoc-32.1.0 | 32.1.0 | https://github.com/protocolbuffers/protobuf | | 
 | ps-3.3.17 | 3.3.17 | https://sourceforge.net/projects/procps-ng/files/Production/procps-ng-3.3.17.tar.xz | | 
 | pstree | 22.14 | https://github.com/acg/psmisc | | 
-| ripgrep | 15.1.0 | https://github.com/BurntSushi/ripgrep | ripgrep is a recursively searching grep | 
+| ripgrep | 16.0.0 | https://github.com/BurntSushi/ripgrep | ripgrep is a recursively searching grep | 
 | rsync-3.5.1| 3.5.1 | https://github.com/RsyncProject/rsync | |
 | script | 2.48 | https://github.com/util-linux/util-linux/ | |
 | sepolicy-inject |  | |
 | socat-1.8.1.3 | 1.8.1.3 | http://www.dest-unreach.org/socat  | |
 | sqlite3-3.53.4 | 3.53.4 | https://github.com/sqlite/sqlite/ |  |
 | sqlite3-3.51.3.static | 3.51.3 | https://github.com/sqlite/sqlite/ | this is a statically linked binary |
-| strace-7.2 | 7.2 | https://github.com/strace | | 
+| strace-7.3 | 7.3 | https://github.com/strace | | 
 | stunnel-5.82 | 5.82 | https://www.stunnel.org/ | | 
 | stunnel_static | 5.77 | https://www.stunnel.org/ | this is a statically linked binary |
 | swapon | 2.42.1 | https://www.kernel.org/pub/linux/utils/util-linux/ | the binaries requires root access<br>or a SELinux rule<br>to allow access to /proc
 | tcpdump | 4.99.7 | https://www.tcpdump.org/ | |
-| tmux-3.7c | 3.7c | https://github.com/tmux/tmux  | see below for additional infos | 
+| tmux-3.8a | 3.8a | https://github.com/tmux/tmux  | see below for additional infos | 
 | top-3.3.17 |  3.3.17 | https://sourceforge.net/projects/procps-ng/files/Production/procps-ng-3.3.17.tar.xz | |
 | toybox_with_debug_infos | 0.8.11-android | | toybox binary compiled with debug infos |
 | umount | util-linux 2.40 | https://github.com/util-linux/util-linux/ | this is a statically linked binary |
