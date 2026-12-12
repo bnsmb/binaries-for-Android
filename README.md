@@ -43,7 +43,7 @@ Binaries in this repository as of **28.11.2026** are
 | find | 4.9.0 | https://www.gnu.org/software/findutils/ | |  
 | funzip | 3.94 | https://infozip.sourceforge.net/ | |
 | fuser | 22.14 | https://github.com/acg/psmisc | | 
-| gawk | 5.3.2 |  https://www.gnu.org/software/gawk/ | |
+| gawk | 5.4.2 |  https://www.gnu.org/software/gawk/ | |
 | gunzip | 1.15 | https://www.gnu.org/software/gzip/ |  |
 | gzip | 1.15 | https://www.gnu.org/software/gzip/ |  |
 | htop_3.5.3 | 3.5.3 | https://github.com/htop-dev/htop | |
