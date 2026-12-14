@@ -77,6 +77,7 @@ Binaries in this repository as of **28.11.2026** are
 | patchelf | 0.19.1 | https://github.com/nixos/patchelf | this is a statically linked binary | 
 | pgrep-3.3.17 | 3.3.17 | https://sourceforge.net/projects/procps-ng/files/Production/procps-ng-3.3.17.tar.xz | |
 | pigz | 2.8 | https://zlib.net/pigz/ | |
+| pik-v1.0.1-android | v1.0.1-android | https://github.com/jacek-kurlit/pik<br>https://github.com/bnsmb/Tools-for-Android/tree/main/pik | an interactive process killer | 
 | pmap-3.3.17 | 3.3.17 | https://sourceforge.net/projects/procps-ng/files/Production/procps-ng-3.3.17.tar.xz | | 
 | procs | 0.14.12 | https://github.com/dalance/procs | procs is a replacement for ps |
 | protoc-32.1.0 | 32.1.0 | https://github.com/protocolbuffers/protobuf | | 
