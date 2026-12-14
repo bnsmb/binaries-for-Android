@@ -44,7 +44,7 @@ Binaries in this repository as of **28.11.2026** are
 | funzip | 3.94 | https://infozip.sourceforge.net/ | |
 | fuser | 22.14 | https://github.com/acg/psmisc | | 
 | gawk | 5.4.2 |  https://www.gnu.org/software/gawk/ | |
-| gping | 1.21.0 | (https://github.com/orf/gping) | a graphical ping | |
+| gping | 1.21.0 | https://github.com/orf/gping | a graphical ping | |
 | gunzip | 1.15 | https://www.gnu.org/software/gzip/ |  |
 | gzip | 1.15 | https://www.gnu.org/software/gzip/ |  |
 | htop_3.5.3 | 3.5.3 | https://github.com/htop-dev/htop | |
@@ -82,6 +82,7 @@ Binaries in this repository as of **28.11.2026** are
 | protoc-32.1.0 | 32.1.0 | https://github.com/protocolbuffers/protobuf | | 
 | ps-3.3.17 | 3.3.17 | https://sourceforge.net/projects/procps-ng/files/Production/procps-ng-3.3.17.tar.xz | | 
 | pstree | 22.14 | https://github.com/acg/psmisc | | 
+| rgpr | 0.17.1 | https://github.com/acheronfail/repgrep | an interactive grep using ripgrep | | 
 | ripgrep | 16.0.0 | https://github.com/BurntSushi/ripgrep | ripgrep is a recursively searching grep | 
 | rsync-3.5.1| 3.5.1 | https://github.com/RsyncProject/rsync | |
 | script | 2.48 | https://github.com/util-linux/util-linux/ | |
