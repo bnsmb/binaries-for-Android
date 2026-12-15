@@ -97,7 +97,7 @@ Binaries in this repository as of **28.11.2026** are
 | swapon | 2.42.1 | https://www.kernel.org/pub/linux/utils/util-linux/ | the binaries requires root access<br>or a SELinux rule<br>to allow access to /proc
 | tcpdump | 4.99.7 | https://www.tcpdump.org/ | |
 | tmux-3.8a | 3.8a | https://github.com/tmux/tmux  | see below for additional infos | 
-[ tmux_3.8a_static | 3.8a |  https://github.com/tmux/tmux  | this is a statically linked binary | 
+| tmux_3.8a_static | 3.8a |  https://github.com/tmux/tmux  | this is a statically linked binary | 
 | top-3.3.17 |  3.3.17 | https://sourceforge.net/projects/procps-ng/files/Production/procps-ng-3.3.17.tar.xz | |
 | toybox_with_debug_infos | 0.8.11-android | | toybox binary compiled with debug infos |
 | umount | util-linux 2.40 | https://github.com/util-linux/util-linux/ | this is a statically linked binary |
