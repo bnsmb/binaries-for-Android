@@ -96,7 +96,7 @@ Binaries in this repository as of **28.11.2026** are
 | stunnel_static | 5.77 | https://www.stunnel.org/ | this is a statically linked binary |
 | swapon | 2.42.1 | https://www.kernel.org/pub/linux/utils/util-linux/ | the binaries requires root access<br>or a SELinux rule<br>to allow access to /proc
 | tcpdump | 4.99.7 | https://www.tcpdump.org/ | |
-| tmux-3.8a | 3.8a | https://github.com/tmux/tmux  | see below for additional infos | 
+| tmux-3.8a | 3.8a | https://github.com/tmux/tmux  | see <a href="#tmux">below</a> for additional infos | 
 | tmux_3.8a_static | 3.8a |  https://github.com/tmux/tmux  | this is a statically linked binary | 
 | top-3.3.17 |  3.3.17 | https://sourceforge.net/projects/procps-ng/files/Production/procps-ng-3.3.17.tar.xz | |
 | toybox_with_debug_infos | 0.8.11-android | | toybox binary compiled with debug infos |
@@ -117,10 +117,24 @@ Binaries in this repository as of **28.11.2026** are
 
 Older versions of some of the tools are in the sub directory [./archive](https://github.com/bnsmb/binaries-for-Android/tree/main/binaries/archive). 
 
+----
+
+Binaries for Android on **arm64** CPUs are also available in these repositories:
+
+https://github.com/bnsmb/Magisk-Module-with-compression-tools-for-Android
+
+https://github.com/bnsmb/Magisk-Module-with-Debug-tools
+
+https://github.com/bnsmb/Magisk-Module-with-network-tools
+
+A toolchain with **clang**, **gcc** and all other necessary tools to compile C and C++ programs for Android on an Android phone are available in this repository:
+
+https://github.com/bnsmb/Magisk-Module-with-clang19
 
 ------
 **Notes**
 
+<a name="tmux">tmux</a>
 To use the **tmux** binary as user **shell**, the SELinux permissions 
 ```
 "allow shell shell_data_file sock_file { create getattr setattr write unlink }"  
