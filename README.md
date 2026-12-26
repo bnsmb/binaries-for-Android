@@ -107,6 +107,7 @@ Binaries in this repository as of **28.11.2026** are
 | unzipsfx | 5.52 | https://infozip.sourceforge.net/ | |
 | vim-9.2.1588.static | 9.2_1588 | https://github.com/vim/vim  | this is a statically linked binary|
 | vim-9.2.1588 | 9.2_1588 | https://github.com/vim/vim  | |
+| vim-9.2.1588_with_perl_and_python | 9.2_1588 |  https://github.com/vim/vim | this is a dynamically linked binary<br>with embedded **Perl 5.44.0** interpreter<br>and **Python 3.15.0** interpreter |
 | wget2 | 2.3.0 | https://gitlab.com/gnuwget/wget2 | hsts is disabled - use<br> --hsts<br>to enable it<br>check certificates is disabled - use<br> --check-certificate=1 <br>to enable it|
 | xcp | 0.24.8 | https://github.com/tarka/xcp | a companion for the cp command | 
 | xxd | 9.1 | https://github.com/vim/vim  | |
