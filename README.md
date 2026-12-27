@@ -136,9 +136,9 @@ https://github.com/bnsmb/Magisk-Module-with-clang19
 ## Details
 
 ----
-### tmux
+### <a name="tmux">tmux</a>
 
-To use the <a name="tmux">tmux</a> binary as user **shell**, the SELinux permissions 
+To use the **tmux** binary as user **shell**, the SELinux permissions 
 
 ```
 "allow shell shell_data_file sock_file { create getattr setattr write unlink }"  
