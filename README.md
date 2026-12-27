@@ -200,6 +200,31 @@ Therefore, color support is disabled by default in the the **gdb** binaries in t
 COLOR=1 ./gdb -tui ...
 ```
 
+There is also a **gdb** binary with **Python** support in the directory **./gdb18.1**:
+
+**gdb_18.1_with_python**
+
+To take advantage of the the full Python support in this **gdb** binary, download the tar file containing the Python module required for gdb, **./gdb18.1/gdb_python_module.tar** from this repository, copy the tar file to the phone, unpack the tar file in a writable directory, and run **gdb** as follows:
+
+```
+[shell@localhost /data/local/tmp]$ /data/local/tmp/gdb_18.1_with_python  --data-directory=$PWD -batch -ex 'python import sys; print("Python support works, Python " + sys.version)'
+Python support works, Python 3.15.0 (main, Oct 14 2026, 07:31:22) [Clang 18.0.3 (https://android.googlesource.com/toolchain/llvm-project d8003a456
+[shell@localhost /data/local/tmp]$ 
+```
+(the value for the parameter **--data-directory** is the directory with the **./python** directory from the tar archive)
+
+or like this:
+
+```
+[shell@localhost /data/local/tmp]$ PYTHONPATH=/data/local/tmp/python   /data/local/tmp/gdb_18.1_with_python  -batch -ex 'python import sys; print("Python support works, Python " + sys.version)'
+Python support works, Python 3.15.0 (main, Oct 14 2026, 07:31:22) [Clang 18.0.3 (https://android.googlesource.com/toolchain/llvm-project d8003a456
+[shell@localhost /data/local/tmp]$ 
+```
+(**PYTHONPATH** is the **./python** directory from the tar archive)
+
+
+
+
 
 ----
 
