@@ -147,9 +147,9 @@ To use the <a name="tmux">tmux</a> binary as user **shell**, the SELinux permiss
 are required; without these permissions **root** access is necessary to run **tmux** in an adb session
 
 -----
-### vim-9.2.1588_with_perl_and_python
+### <a name="vim-9.2.1588_with_perl_and_python">vim-9.2.1588_with_perl_and_python</a> 
 
-<a name="vim-9.2.1588_with_perl_and_python">vim-9.2.1588_with_perl_and_python</a> is a **<a href="https://www.vim.org/">vim</a>** binary with enbedded **Perl** and **Python3** interpreter
+**vim-9.2.1588_with_perl_and_python** is a **<a href="https://www.vim.org/">vim</a>** binary with embedded **Perl** and **Python3** interpreter
 
 ```
 [shell@localhost ~]$ vim --version
