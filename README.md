@@ -138,7 +138,7 @@ https://github.com/bnsmb/Magisk-Module-with-clang19
 ----
 ### <a name="tmux">tmux</a>
 
-To use the **tmux** binary as user **shell**, the SELinux permissions 
+To use the **<a href="https://github.com/tmux/tmux/wiki">tmux</a>** binary as user **shell**, the SELinux permissions 
 
 ```
 "allow shell shell_data_file sock_file { create getattr setattr write unlink }"  
@@ -149,7 +149,7 @@ are required; without these permissions **root** access is necessary to run **tm
 -----
 ### <a name="vim-9.2.1588_with_perl_and_python">vim-9.2.1588_with_perl_and_python</a> 
 
-**vim-9.2.1588_with_perl_and_python** is a **<a href="https://www.vim.org/" target="_blank">vim</a>** binary with embedded **Perl** and **Python3** interpreter
+**vim-9.2.1588_with_perl_and_python** is a **<a href="https://www.vim.org/">vim</a>** binary with embedded **Perl** and **Python3** interpreter
 
 ```
 [shell@localhost ~]$ vim --version
