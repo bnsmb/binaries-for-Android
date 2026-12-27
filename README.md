@@ -8,7 +8,7 @@ The binaries run on Android 13 and newer Android versions (most probably also on
 Binaries in this repository as of **27.12.2026** are
 
 | Binary | version | source code | comment |
-| ---| ---| ---| ---|
+| ---| ---| ---| --------------
 | gdb18.1/*  | 18.1 | https://sourceware.org/gdb/ | | 
 | static_gdb18.1/*  | 18.1 | https://sourceware.org/gdb/ | statically linked gdb binaries |
 | 7zz_26.06_static  | 26.06 | https://www.7-zip.org | this is a statically linked binary |
