@@ -9,7 +9,7 @@ Binaries in this repository as of **27.12.2026** are
 
 | Binary | version | source code | comment |
 | ---| ---| ---| --------------
-| gdb18.1/*  | 18.1 | https://sourceware.org/gdb/ | | 
+| gdb18.1/*  | 18.1 | https://sourceware.org/gdb/ | see <a href="#gdb">below</a> for details | 
 | static_gdb18.1/*  | 18.1 | https://sourceware.org/gdb/ | statically linked gdb binaries |
 | 7zz_26.06_static  | 26.06 | https://www.7-zip.org | this is a statically linked binary |
 | 7zz_26.06 | 26.06 | https://www.7-zip.org | |
@@ -132,10 +132,77 @@ A toolchain with **clang**, **gcc** and all other necessary tools to compile C a
 
 https://github.com/bnsmb/Magisk-Module-with-clang19
 
-------
+----
+
 ## Details
 
 ----
+
+### <a name="gdb">gdb</a>
+
+The **gdb_18.1** binary in the directory **gdb18.1/** was compiled with these settings:
+```
+[shell@localhost ~]$ echo "show config" | /data/local/tmp/gdb_18.1
+GNU gdb (GDB) 18.1
+Copyright (C) 2026 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Type "show copying" and "show warranty" for details.
+This GDB was configured as "aarch64-linux-android".
+Type "show configuration" for configuration details.
+For bug reporting instructions, please see:
+<https://www.gnu.org/software/gdb/bugs/>.
+
++------------------------------------------------------------------------------+
+Find the GDB manual online at:
+http://www.gnu.org/software/gdb/documentation/.
+| For help, type "help".                                                       |
+Type "apropos word" to search for commands related to "word".
++------------------------------------------------------------------------------+
+
+(gdb) This GDB was configured as follows:
+   configure --host=aarch64-linux-android --target=aarch64-linux-android
+	     --with-auto-load-dir=$debugdir:$datadir/auto-load
+	     --with-auto-load-safe-path=$debugdir:$datadir/auto-load
+	     --with-expat
+	     --with-gdb-datadir=/system/usr/share/gdb (relocatable)
+	     --with-jit-reader-dir=/system/usr/lib/gdb (relocatable)
+	     --without-libunwind-ia64
+	     --with-lzma
+	     --without-intel-pt
+	     --with-xxhash
+	     --without-python
+	     --without-python-libdir
+	     --without-debuginfod
+	     --with-curses
+	     --without-guile
+	     --without-amd-dbgapi
+	     --disable-source-highlight
+	     --enable-threading
+	     --enable-tui
+	     --with-system-readline
+	     --with-separate-debug-dir=/system/usr/lib/debug (relocatable)
+
+("Relocatable" means the directory can be moved with the GDB installation
+tree, and GDB will still find it.)
+
+GNU Readline library version: 8.2	(system)
+(gdb) [shell@localhost ~]$ 
+```
+
+**Note**
+
+In version **18.1** of **gdb** the code for using colors changed and does not work anymore in adb sessions (at least in my tests ...)
+
+Therefore, color support is disabled by default in the the **gdb** binaries in this repository. To enable color support, set the **COLOR** environment variable to a non-empty value before starting **gdb**, for example:
+```
+COLOR=1 ./gdb -tui ...
+```
+
+
+----
+
 ### <a name="tmux">tmux</a>
 
 To use the **<a href="https://github.com/tmux/tmux/wiki">tmux</a>** binary as user **shell**, the SELinux permissions 
@@ -146,7 +213,8 @@ To use the **<a href="https://github.com/tmux/tmux/wiki">tmux</a>** binary as us
 ```
 are required; without these permissions **root** access is necessary to run **tmux** in an adb session
 
------
+----
+
 ### <a name="vim-9.2.1588_with_perl_and_python">vim-9.2.1588_with_perl_and_python</a> 
 
 **vim-9.2.1588_with_perl_and_python** is a **<a href="https://www.vim.org/">vim</a>** binary with embedded **Perl** and **Python3** interpreter
@@ -302,7 +370,7 @@ VIMRUNTIME=/data/local/tmp/sysroot/usr/share/vim/vim92
 [shell@localhost ~]$ 
 ```
 
--------
+----
 
 ## Notes
 
@@ -330,7 +398,8 @@ export TERMINFO=/data/local/tmp/terminfo
 export TERM=vt100
 ```
 
---------
+----
+
 **Update 24.02.2026**
 
 see this post 
@@ -339,6 +408,7 @@ see this post
 
 for a list of other available Unix binaries for Android
 
+----
 
 
 
