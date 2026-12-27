@@ -292,7 +292,7 @@ If the environment variable **VIMRUNTIME** is not set, **vim** sets **VIMRUNTIME
     /system_ext/usr/share/vim
     /product/usr/share/vim
 
-Set the environment variable **VERBOSE** to any value before starting **vim** to print the value of these enviroment variables, example:
+Set the environment variable **VERBOSE** to any value before starting **vim** to print the value of these environment variables, example:
 ```
 [shell@localhost ~]$ VERBOSE=0 vim --version >/dev/null
 HOME=/data/local/tmp/sysroot/home/shell
