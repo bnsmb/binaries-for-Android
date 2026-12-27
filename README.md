@@ -5,10 +5,10 @@ This repository contains binaries I compiled for Android running on **arm64** CP
 The binaries in the directory **binaries** are all either static linked or dynamically linked for only the standard libraries from Android. They should therefore run on any Android OS
 The binaries run on Android 13 and newer Android versions (most probably also on older versions)
 
-Binaries in this repository as of **28.11.2026** are
+Binaries in this repository as of **27.12.2026** are
 
 | Binary | version | source code | comment |
-| ---| ---| ---| ---|
+| ---| ---| ---| --------------
 | gdb18.1/*  | 18.1 | https://sourceware.org/gdb/ | | 
 | static_gdb18.1/*  | 18.1 | https://sourceware.org/gdb/ | statically linked gdb binaries |
 | 7zz_26.06_static  | 26.06 | https://www.7-zip.org | this is a statically linked binary |
@@ -107,7 +107,7 @@ Binaries in this repository as of **28.11.2026** are
 | unzipsfx | 5.52 | https://infozip.sourceforge.net/ | |
 | vim-9.2.1588.static | 9.2_1588 | https://github.com/vim/vim  | this is a statically linked binary|
 | vim-9.2.1588 | 9.2_1588 | https://github.com/vim/vim  | |
-| vim-9.2.1588_with_perl_and_python | 9.2_1588 |  https://github.com/vim/vim | this is a dynamically linked binary<br>with embedded **Perl 5.44.0** interpreter<br>and **Python 3.15.0** interpreter |
+| vim-9.2.1588_with_perl_and_python | 9.2_1588 |  https://github.com/vim/vim | this is a dynamically linked binary<br>with embedded **Perl** <br>and **Python3** interpreter <br>see the <a href="#vim-9.2.1588_with_perl_and_python">details</a> below|
 | wget2 | 2.3.0 | https://gitlab.com/gnuwget/wget2 | hsts is disabled - use<br> --hsts<br>to enable it<br>check certificates is disabled - use<br> --check-certificate=1 <br>to enable it|
 | xcp | 0.24.8 | https://github.com/tarka/xcp | a companion for the cp command | 
 | xxd | 9.1 | https://github.com/vim/vim  | |
@@ -133,17 +133,178 @@ A toolchain with **clang**, **gcc** and all other necessary tools to compile C a
 https://github.com/bnsmb/Magisk-Module-with-clang19
 
 ------
-**Notes**
+## Details
 
-<a name="tmux">tmux</a>
-To use the **tmux** binary as user **shell**, the SELinux permissions 
+----
+### <a name="tmux">tmux</a>
+
+To use the **<a href="https://github.com/tmux/tmux/wiki">tmux</a>** binary as user **shell**, the SELinux permissions 
+
 ```
 "allow shell shell_data_file sock_file { create getattr setattr write unlink }"  
 "allow shell devpts chr_file { read write open }" 
 ```
 are required; without these permissions **root** access is necessary to run **tmux** in an adb session
 
+-----
+### <a name="vim-9.2.1588_with_perl_and_python">vim-9.2.1588_with_perl_and_python</a> 
+
+**vim-9.2.1588_with_perl_and_python** is a **<a href="https://www.vim.org/">vim</a>** binary with embedded **Perl** and **Python3** interpreter
+
+```
+[shell@localhost ~]$ vim --version
+VIM - Vi IMproved 9.2 (2026 Feb 14, compiled Dec 26 2026 17:49:30)
+Included patches: 1-1588
+Compiled by shell@localhost
+Huge version without GUI.  Features included (+) or not (-):
++acl                +find_in_path       -mouseshape         -tag_old_static
++arabic             +float              +multi_byte         -tcl
++autochdir          +folding            +multi_lang         +termguicolors
++autocmd            -footer             -mzscheme           +terminal
+-autoservername     +fork()             +netbeans_intg      +terminfo
+-balloon_eval       -gettext            +num64              +termresponse
++balloon_eval_term  -hangul_input       +packages           +textobjects
+-browse             +iconv              -pango              +textprop
+++builtin_terms     -image              +path_extra         +timers
++byte_offset        -image_popup        +perl               +title
++channel            +insert_expand      +persistent_undo    -toolbar
++cindent            +ipv6               +popupwin           +user_commands
++clientserver       +job                +postscript         +vartabs
+-clipboard          +jumplist           +printer            +vertsplit
++clipboard_provider +keymap             +profile            +vim9script
++cmdline_compl      +lambda             -python             +viminfo
++cmdline_hist       +langmap            +python3            +virtualedit
++cmdline_info       +libcall            +quickfix           +visual
++comments           +linebreak          +reltime            +visualextra
++conceal            +lispindent         +rightleft          +vreplace
++cryptv             +listcmds           -ruby               -wayland
++cscope             +localmap           +scrollbind         -wayland_clipboard
++cursorbind         -lua                +signs              +wildignore
++cursorshape        +menu               +smartindent        +wildmenu
++dialog_con         +mksession          +socketserver       +windows
++diff               +modify_fname       +sodium             +writebackup
++digraphs           +mouse              -sound              -X11
+-dnd                +mouse_dec          +spell              +xattr
+-ebcdic             -mouse_gpm          +startuptime        -xfontset
++emacs_tags         -mouse_jsbterm      +statusline         -xim
++eval               +mouse_netterm      -sun_workshop       -xpm
++ex_extra           +mouse_sgr          +syntax             -xsmp
++extra_search       -mouse_sysmouse     +tabpanel           -xterm_clipboard
+-farsi              +mouse_urxvt        -tag_any_white      -xterm_save
++file_in_path       +mouse_xterm        +tag_binary         
+   system vimrc file: "$VIM/vimrc"
+     user vimrc file: "$HOME/.vimrc"
+ 2nd user vimrc file: "~/.vim/vimrc"
+ 3rd user vimrc file: "~/.config/vim/vimrc"
+      user exrc file: "$HOME/.exrc"
+       defaults file: "$VIMRUNTIME/defaults.vim"
+  fall-back for $VIM: "/data/local/tmp/sysroot/usr/share/vim"
+Compilation: /data/local/tmp/sysroot/usr/clang19/bin/clang -c -I. -Iproto -DHAVE_CONFIG_H -I/data/local/tmp/sysroot/usr/include -I/data/local/tmp/sysroot/usr/clang19/include -I/data/local/tmp/sysroot/usr/ndk/r27d/include -I/data/local/tmp/sysroot/usr/ndk/r27d/sysroot/usr/include/aarch64-linux-android -I/data/local/tmp/sysroot/usr/ndk/r27d/sysroot/usr/include -I/data/local/tmp/develop/sysroot/usr/include --sysroot=/data/local/tmp/sysroot/usr/ndk/r27d/sysroot --target=aarch64-linux-android31 -I/data/local/tmp/develop/sysroot/usr/include -I/data/local/tmp/sysroot/usr/include -I/data/local/tmp/sysroot/usr/clang19/include -I/data/local/tmp/sysroot/usr/ndk/r27d/include -I/data/local/tmp/sysroot/usr/ndk/r27d/sysroot/usr/include/aarch64-linux-android -I/data/local/tmp/sysroot/usr/ndk/r27d/sysroot/usr/include -I/data/local/tmp/develop/sysroot/usr/include --sysroot=/data/local/tmp/sysroot/usr/ndk/r27d/sysroot --target=aarch64-linux-android31 -Wno-implicit-function-declaration -Wno-int-conversion -D_REENTRANT -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=1 
+Linking: /data/local/tmp/sysroot/usr/clang19/bin/clang -Wl,-E -L/data/local/tmp/sysroot/usr/lib -L/data/local/tmp/sysroot/usr/ndk/r27d/sysroot/usr/lib/aarch64-linux-android/31 -L/data/local/tmp/sysroot/usr/ndk/r27d/sysroot/usr/lib/aarch64-linux-android -L/data/local/tmp/develop/sysroot/usr/lib -B/data/local/tmp/sysroot/usr/ndk/r27d/sysroot/usr/lib/aarch64-linux-android/31/ --sysroot=/data/local/tmp/sysroot/usr/ndk/r27d/sysroot -lc -Wl,--as-needed -o vim -lm -lncurses -L/data/local/tmp/develop/sysroot/usr/lib -lsodium -liconv -Wl,-E -fPIC -L/data/local/tmp/sysroot/usr/lib -L/data/local/tmp/sysroot/usr/ndk/r27d/sysroot/usr/lib/aarch64-linux-android/31 -L/data/local/tmp/sysroot/usr/ndk/r27d/sysroot/usr/lib/aarch64-linux-android -L/data/local/tmp/develop/sysroot/usr/lib -B/data/local/tmp/sysroot/usr/ndk/r27d/sysroot/usr/lib/aarch64-linux-android/31/ --sysroot=/data/local/tmp/sysroot/usr/ndk/r27d/sysroot -L/data/local/tmp/develop/perl_sysroot/lib -fstack-protector-strong -L/data/local/tmp/sysroot/usr/lib/perl5/5.44.0/aarch64-linux-android/CORE -lperl -ldl -lm -lcrypt -lc -lz -ldl -lm -lcrypt -lc -lz -L/data/local/tmp/sysroot/usr/lib/python3.15/config-3.15-aarch64-linux-android -lpython3.15 -ldl -llog -lm 
+[shell@localhost ~]$
+```
+
+The **vim** binary is dynamically linked but only for the standard Android OS libraries (the **Perl** interpreter and the **Python3** interpreter are statically linked into the **vim** executable):
+
+```
+[clang19 toolchain] [shell@localhost /]$ ls -lh /data/local/tmp/bin/vim
+-rwxr-xr-x 1 shell shell 16M 2026-12-27 08:25 /data/local/tmp/bin/vim
+[clang19 toolchain] [shell@localhost /]$ 
+
+[clang19 toolchain] [shell@localhost /]$ file /data/local/tmp/bin/vim
+/data/local/tmp/bin/vim: ELF shared object, 64-bit LSB arm64, dynamic (/system/bin/linker64), for Android 31, built by NDK r27d (13750724), stripped
+[clang19 toolchain] [shell@localhost /]$ 
+
+[clang19 toolchain] [shell@localhost /]$ myldd /data/local/tmp/bin/vim
+
+# Executing ldd "/data/local/tmp/bin/vim" 
+    linux-vdso.so.1 => [vdso] (0x79b9659000)
+    libc.so => /apex/com.android.runtime/lib64/bionic/libc.so (0x79b5cd8000)
+    libm.so => /apex/com.android.runtime/lib64/bionic/libm.so (0x79b5e03000)
+    libdl.so => /apex/com.android.runtime/lib64/bionic/libdl.so (0x79b5c71000)
+    liblog.so => /system/lib64/liblog.so (0x79b5c90000)
+    libc++.so => /system/lib64/libc++.so (0x79b4a6f000)
+[clang19 toolchain] [shell@localhost /]$
+```
+
+
+**Tests**
+
+**Perl:**
+
+The embedded Perl interpreter is **Perl 5.44**:
+
+```
+[shell@localhost ~]$ vim -es -u NONE -c 'redir => g:o' -c 'silent perl VIM::Msg("EMBEDDED_PERL_OK " . $^V . " vim=" . VIM::Eval("v:version"))' -c 'redir END' -c 'call writefile(split(g:o,"\n"), "/dev/stdout")' -c 'qa!'
+EMBEDDED_PERL_OK v5.44.0 vim=902
+[shell@localhost ~]$
+```
+
+The default include path for the embedded Perl is:
+```
+[shell@localhost ~]$ vim -es -u NONE -c 'redir => g:o' -c 'silent perl print "EMBEDDED=" . (defined(&VIM::Msg) ? "YES" : "NO") . "\n"; print "PERL_VERSION=$^V\n"; print "INC:\n" . join("\n", @INC)' -c 'redir END' -c 'call writefile(split(g:o,"\n"), "/dev/stdout")' -c 'qa!'
+EMBEDDED=YES
+PERL_VERSION=v5.44.0
+INC:
+/data/local/tmp/sysroot/usr/lib/perl5/site_perl/5.44.0/aarch64-linux-android/
+/data/local/tmp/sysroot/usr/lib/perl5/5.44.0/aarch64-linux-android
+/data/local/tmp/sysroot/usr/lib/perl5/5.44.0/aarch64-linux-android
+/data/local/tmp/sysroot/usr/lib/perl5/5.44.0
+/data/local/tmp/sysroot/usr/lib/perl5/site_perl/5.44.0/aarch64-linux-android
+/data/local/tmp/sysroot/usr/lib/perl5/site_perl/5.44.0
+../lib/perl5/5.44.0/aarch64-linux-android
+../lib/perl5/5.44.0
+[shell@localhost ~]$
+```
+
+**Python3:**
+
+The embedded Python interpreter is **Python 3.15**:
+
+```
+[shell@localhost ~]$ vim -es -u NONE -c 'redir => g:o' -c 'silent python3 import vim, sys; print("EMBEDDED_PY3_OK py=" + sys.version.split()[0] + " vim=" + vim.eval("v:version"))' -c 'redir END' -c 'call writefile(split(g:o,"\n"), "/dev/stdout")' -c 'qa!'
+EMBEDDED_PY3_OK py=3.15.0 vim=902
+[shell@localhost ~]$
+```
+
+I've adapted the code for **vim** to set default values for the environment variables used by **vim**:
+
+If the environment variable **TERMINFO** is not set, **vim** sets **TERMINFO** to the first existing directory from this list:
+
+    /data/local/tmp/usr/share/terminfo
+    /data/local/tmp/sysroot/etc/terminfo
+    /system/etc/terminfo
+    /system_ext/etc/terminfo
+    /product/etc/terminfo
+
+
+**vim** sets the environment variable **TERM** to **xterm-256color** if it is not defined.
+
+If the environment variable **HOME** is not set or is set to “**/**”, **vim** set the variable **HOME** to the directory **/data/local/tmp/sysroot/home/\<username\>**; if this directory does not exist, **/data/local/tmp** is used.
+
+If the environment variable **VIMRUNTIME** is not set, **vim** sets **VIMRUNTIME** to the first existing directory from this list:
+
+    ./vim
+    $HOME/vim
+    /data/local/tmp/sysroot/usr/share/vim/vim92
+    /data/local/tmp/sysroot/usr/share/vim
+    /system/usr/share/vim
+    /system_ext/usr/share/vim
+    /product/usr/share/vim
+
+Set the environment variable **VERBOSE** to any value before starting **vim** to print the value of these environment variables, example:
+```
+[shell@localhost ~]$ VERBOSE=0 vim --version >/dev/null
+HOME=/data/local/tmp/sysroot/home/shell
+TERM=xterm-256color
+TERMINFO=/data/local/tmp/sysroot/usr/share/terminfo
+VIMRUNTIME=/data/local/tmp/sysroot/usr/share/vim/vim92
+[shell@localhost ~]$ 
+```
+
 -------
+
+## Notes
 
 The files **openssh_9.9p2_v1.0.0.tar.gz**, **openssh_9.9p1_v1.1.0.tar.gz**, and **openssh_10.0p2_v1.2.0.tar.gz** in the directory **tar_files** contain **OpenSSH binaries and files** for the Android operating system, which can be installed in the directory **/data/local/tmp**  so that the user **shell** can start an **sshd** on the phone.
 
