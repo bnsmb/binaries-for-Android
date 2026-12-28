@@ -191,15 +191,6 @@ GNU Readline library version: 8.2	(system)
 (gdb) [shell@localhost ~]$ 
 ```
 
-**Note**
-
-In version **18.1** of **gdb** the code for using colors changed and does not work anymore in adb sessions (at least in my tests ...)
-
-Therefore, color support is disabled by default in the the **gdb** binaries in this repository. To enable color support, set the **COLOR** environment variable to a non-empty value before starting **gdb**, for example:
-```
-COLOR=1 ./gdb -tui ...
-```
-
 There is also a **gdb** binary with **Python** support in the directory **./gdb18.1**:
 
 **gdb_18.1_with_python**
