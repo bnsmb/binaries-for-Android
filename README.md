@@ -5,14 +5,14 @@ This repository contains binaries I compiled for Android running on **arm64** CP
 The binaries in the directory **binaries** are all either static linked or dynamically linked for only the standard libraries from Android. They should therefore run on any Android OS
 The binaries run on Android 13 and newer Android versions (most probably also on older versions)
 
-Binaries in this repository as of **27.12.2026** are
+Binaries in this repository as of **30.12.2026** are
 
 | Binary | version | source code | comment |
 | ---| ---| ---| --------------
 | gdb18.1/*  | 18.1 | https://sourceware.org/gdb/ | see <a href="#gdb">below</a> for details | 
 | static_gdb18.1/*  | 18.1 | https://sourceware.org/gdb/ | statically linked gdb binaries |
-| 7zz_26.06_static  | 26.06 | https://www.7-zip.org | this is a statically linked binary |
-| 7zz_26.06 | 26.06 | https://www.7-zip.org | |
+| 7zz_26.07_static  | 26.07 | https://www.7-zip.org | this is a statically linked binary |
+| 7zz_26.07 | 26.07 | https://www.7-zip.org | |
 | aapt2 | | |
 | avc2inect | 1.3.4 | https://github.com/bnsmb/Tools-for-Android | a tool to convert avc:denied<br>messages to commands for<br>magiskpolicy or sepolicy-inject | 
 | bash | 5.2.37|  https://www.gnu.org/software/bash/ | dynamically linked for the <br>Android OS libraries |
