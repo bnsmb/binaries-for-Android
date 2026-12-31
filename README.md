@@ -96,7 +96,7 @@ Binaries in this repository as of **27.12.2026** are
 | stunnel_static | 5.77 | https://www.stunnel.org/ | this is a statically linked binary |
 | swapon | 2.42.1 | https://www.kernel.org/pub/linux/utils/util-linux/ | the binaries requires root access<br>or a SELinux rule<br>to allow access to /proc
 | tcpdump | 4.99.7 | https://www.tcpdump.org/ | |
-| tmux-3.8a | 3.8a | https://github.com/tmux/tmux  | see <a href="#tmux">below</a> for additional infos | 
+| tmux | 3.8b for Android | https://github.com/tmux/tmux  | see <a href="#tmux">below</a> for additional infos | 
 | tmux_3.8a_static | 3.8a |  https://github.com/tmux/tmux  | this is a statically linked binary | 
 | top-3.3.17 |  3.3.17 | https://sourceforge.net/projects/procps-ng/files/Production/procps-ng-3.3.17.tar.xz | |
 | toybox_with_debug_infos | 0.8.11-android | | toybox binary compiled with debug infos |
@@ -228,6 +228,77 @@ To use the **<a href="https://github.com/tmux/tmux/wiki">tmux</a>** binary as us
 "allow shell devpts chr_file { read write open }" 
 ```
 are required; without these permissions **root** access is necessary to run **tmux** in an adb session
+
+I've modified the **tmux** binary in this repository so that it can be run both in an adb shell and in other terminal programs available for Android.
+The **tmux** binary therefore also outputs a modified version string:
+
+```
+ASUS_I006D:/ $ /data/local/tmp/tmux -V
+tmux 3.8b for Android
+ASUS_I006D:/ $ 
+```
+
+**tmux** defines these default values for the environment variables used by **tmux**.
+
+
+If the environment variable **TERMINFO** is unset or empty, **tmux** sets it to the first existing directory from this list:
+
+1. `/data/local/tmp/usr/share/terminfo`
+2. `/data/local/tmp/sysroot/etc/terminfo`
+3. `/system/etc/terminfo`
+4. `/system_ext/etc/terminfo`
+5. `/product/etc/terminfo`
+
+If no candidate exists, **tmux** prints an error to `stderr` and returns `1`. The error message lists all searched directories.
+
+
+If the environment variable  **TERM** is unset or empty, **tmux** sets it to:
+
+```
+xterm-256color
+```
+
+An existing non-empty **TERM** is left untouched.
+
+
+If the environment variable **TMUX_TMPDIR** is unset or empty, **tmux** tries to determine a usable directory in this order:
+
+1. `TMPDIR` (if set, non-empty, exists, and a Unix-domain socket can be created in it)
+2. `TMP` (same checks as `TMPDIR`)
+3. First usable directory from this list:
+   - `/tmp`
+   - `/data/local/tmp/sysroot/var/tmp`
+   - `/data/local/tmp`
+
+A candidate is only accepted if a Unix-domain socket can actually be created and removed inside it (via `bind()` + `unlink()`). This matches what **tmux** requires at runtime. Directories where the current user cannot create a socket are skipped.
+
+If no usable directory is found, tmux logs the failure (with `VERBOSE`) and returns `1`.
+
+If the environment variable **HOME** is unset, empty, or set to **/**, **tmux** sets it to the first existing directory from this list:
+
+1. `/data/local/tmp/sysroot/home/<username>` 
+2. `/data/local/tmp`
+3. `$TMUX_TMPDIR` (if set and non-empty)
+
+If none of the candidates exist, **tmux** falls back to `/data/local/tmp`
+
+Note: **TMUX_TMPDIR** is resolved before **HOME**
+
+You can set the environment variable **VERBOSE** to any non-empty value before starting **tmux** to print the resolved environment variables to `stderr`:
+
+```sh
+ASUS_I006D:/ $ VERBOSE=0 /data/local/tmp/tmux -V                                                                                                                                                                
+tmux: using TMUX_TMPDIR=/data/local/tmp (from TMPDIR)
+tmux: using HOME=/data/local/tmp/sysroot/home/shell
+HOME=/data/local/tmp/sysroot/home/shell
+TERM=xterm-256color
+TERMINFO=/system_ext/etc/terminfo
+TMUX_TMPDIR=/data/local/tmp
+tmux 3.8b for Android
+ASUS_I006D:/ $ 
+```
+
+**VERBOSE** only controls diagnostic output. The **TERMINFO**-missing error is always printed, because it is a fatal condition.
 
 ----
 
